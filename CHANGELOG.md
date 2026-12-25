@@ -4,6 +4,11 @@ All notable changes to Animaxxing Skills are documented here. Releases follow [S
 
 ## [Unreleased]
 
+### Changed
+
+- Skills no longer tell the agent to install other skills. They name what is missing and leave installing to the user.
+- Test-suite instructions moved out of the packaged verification references into this repository's contributor guide.
+
 ## [0.39.0] - 2026-10-28
 
 ### Added

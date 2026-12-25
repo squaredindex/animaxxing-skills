@@ -35,6 +35,13 @@ This repository contains **Animaxxing skills** in three families. **Framework sk
 - Style skill layout: `skills/style-<name>/SKILL.md`, `agents/openai.yaml`, `references/tokens.md`, `typography-and-layout.md`, `motion-vocabulary.md` for art direction and surface choices, and `verification.md` for design checks.
 - When adding a new skill: create `skills/<skill-name>/SKILL.md`, then update `skills/llms.txt` and the README "Skills" and "Structure" sections. For a framework skill, add a matching framework directory to the animaxxing-skills-test repository (starter, TASK.md, reference app, specs) so the skill can be verified. For a motion skill, add its recipes to the test repository's `motion/` suite (see **Testing** below) and record its checks in `references/verification.md`. For a style skill, record how it is verified in its `references/verification.md` and point at the demo that exercises it until a style suite exists. Motion verification also checks reuse without the demo's branding.
 
+## Security scans
+
+skills.sh runs Snyk, Socket, and Gen on each skill. Inside `skills/`:
+
+- Never tell the agent to install another skill. Name the missing one and leave installing to the user. Install commands belong in the README.
+- Never tell the agent to clone or run another repository's code. Test-suite instructions belong in this file.
+
 ## Testing
 
 Tests live in [animaxxing-skills-test](https://github.com/johnpolacek/animaxxing-skills-test), checked out beside this repo as `../animaxxing-skills-test` on branch `main`. Its `motion/build.mjs` reads recipes from `../animaxxing-skills` unless `SKILLS_REPO` points elsewhere. Its `CLAUDE.md` holds the step-by-step checklist and test-writing tips.
@@ -42,6 +49,8 @@ Tests live in [animaxxing-skills-test](https://github.com/johnpolacek/animaxxing
 - Every new or changed motion recipe builder ships with specs in the same session: visible behavior, touch or pointer filtering where it applies, reduced motion, and teardown that restores markup and inline styles exactly. A bug fix gets a spec that fails without it.
 - A new recipe file also needs entries in `motion/build.mjs` (`RECIPES`, `ENTRIES`, `ENTRY_RECIPES`), a fixture, and a spec.
 - Type-check and run only what changed with `MOTION_ONLY=<recipe> node motion/build.mjs`, then `npx playwright test -c motion/playwright.config.ts <specs> --repeat-each=3`. Finish with the full `pnpm test:motion`.
+- Keep a recipe's usage snippets under a `## Wiring` heading or starting with `// Example` so the suite skips them, and head each separate module's section with its file name, such as `## field.ts`.
+- After changing a WebGL recipe, run `npx playwright test -c motion/playwright.config.ts webgl`. It draws in headless Chromium through SwiftShader (`--use-angle=swiftshader --enable-unsafe-swiftshader`).
 - Framework skill changes run that framework's suite, such as `pnpm test:nextjs`.
 - Commit the skills change and its tests together in both repos; report which checks ran in a browser.
 

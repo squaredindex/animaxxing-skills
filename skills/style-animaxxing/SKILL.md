@@ -15,7 +15,7 @@ This skill owns visual design and selects how motion supports it. `animaxxing` s
 ## Choose the scope
 
 - Apply a full restyle only when the request authorizes it; preserve an existing brand otherwise. An explicit Animaxxing redesign needs no further confirmation.
-- For the full treatment, install and load `animaxxing` and the matching framework skill, then use the surface choices below. If either is unavailable, identify the missing skill; do not invent its recipes or lifecycle guidance.
+- For the full treatment, use `animaxxing` and the matching framework skill with the surface choices below. If either is missing, tell the user which one to add; do not install it yourself or invent its recipes or lifecycle guidance.
 - For the design with minimal or no animation, apply the tokens and layout and reduce or omit display effects. Do not require a motion skill or GSAP for a static restyle.
 - For effects on another brand, use `animaxxing` directly without applying these fonts, colors, or layout rules.
 

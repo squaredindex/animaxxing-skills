@@ -14,7 +14,7 @@ On full document loads, the browser owns mount and unmount; animation owns the f
 
 Keep the requested look and existing project conventions. Add GSAP/plugins only as needed; do not replace the chosen animation library unless asked.
 
-This skill decides when motion runs. For what moves, and for a feel such as premium or playful, also load the `animaxxing` skill when it is installed: its recipes and its guide to finding the vibe plug into this lifecycle.
+This skill decides when motion runs. What moves, and a feel such as premium or playful, belong to the optional `animaxxing` skill: if the user has it, its recipes and its guide to finding the vibe plug into this lifecycle.
 
 ## Start with the project
 
@@ -50,7 +50,7 @@ Use cross-document View Transitions for snapshot morphs or page crossfades, with
 - Tauri, Electron, or Wails desktop shells: [Desktop webviews](references/desktop-webviews.md).
 - Before calling work done: [Verification](references/verification.md).
 
-Install the [official GSAP skills](https://github.com/greensock/gsap-skills) alongside this repository. Load `gsap-core` for API details and the relevant plugin skill only as needed.
+Use the official GSAP skills if the user already has them: `gsap-core` for API details and the relevant plugin skill, only as needed. Otherwise rely on the project's GSAP version and types. Do not install skills; mention a missing one and leave that to the user.
 
 ## Rules
 

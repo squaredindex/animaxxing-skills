@@ -1,7 +1,5 @@
 # Verification
 
-Automated suite: `motion/` in [animaxxing-skills-test](https://github.com/johnpolacek/animaxxing-skills-test) type-checks every recipe straight from this skill and runs `motion/tests/webgl.spec.ts` and `motion/tests/webgl-views.spec.ts` against their fixtures in headless Chromium, drawing through SwiftShader (`--use-angle=swiftshader --enable-unsafe-swiftshader`). Run `npx playwright test -c motion/playwright.config.ts webgl` from that repository after changing any recipe. Checks cover lifecycle state, DOM fallbacks, counted GL resources, uniforms, and sampled pixels for wrapper visibility and lens distortion. Keep usage snippets under a `## Wiring` heading or starting with `// Example` so the suite skips them.
-
 Reference demo: none yet. Check visual quality, shader tuning, and frame pacing in the consuming app, alongside the framework skill's checks.
 
 ## Portability

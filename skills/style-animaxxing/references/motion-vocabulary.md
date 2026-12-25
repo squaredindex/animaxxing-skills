@@ -12,7 +12,7 @@ The user's requested intensity takes precedence. System or app reduced motion al
 
 ## Recipe selection
 
-Install and load `animaxxing`, then read only the selected reference inside that skill. Do not assume its installation directory is adjacent to this one.
+With `animaxxing` available, read only the selected reference inside that skill. Do not assume its installation directory is adjacent to this one.
 
 | Visual choice | Reference in `animaxxing` |
 |---|---|
